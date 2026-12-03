@@ -8,7 +8,7 @@ local dir = require("directories")
                 .addBase("D:/Programs/LuaIDE")
                 .addBase("C:/Programs/ZeroBraineIDE").setBase(2)
                 
-local com = require("common")
+local common = require("common")
 local rev = "C:/Users/ddobromirov/Documents/Lua-Projs/VerControl/TrackAssemblyTool_GIT/lua/"
 local bas, id, tProxy = dir.getBase() -- The base will be different depending on the machine
 local prj = "Garrysmod/Assembly/" -- Where is the project located based on the working directory

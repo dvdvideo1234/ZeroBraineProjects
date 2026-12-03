@@ -8,3 +8,4 @@ aaa	test_gog.lua
 
 aaa	some_stuff.lua
 aaa	@C:\Programs\ZeroBraineIDE\ZeroBraineProjects\Assembly\data\test_syncdb.lua
+aaa	@C:\Programs\ZeroBraineIDE\ZeroBraineProjects\Garrysmod\Assembly\data\test_syncdb.lua

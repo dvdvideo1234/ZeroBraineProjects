@@ -51,7 +51,7 @@ function configureLuapad()
   end
 
   dofile(chk.."out.lua")
-  dofile(rps[ibs].."/lua/autorun/luapad_editor.lua")
+  dofile(rps[ibs].."/lua/vgui/luapad_editor.lua")
   drpath.ersRec("out.lua", common.normFolder(chk))
   fC:close()
 end

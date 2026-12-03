@@ -1,4 +1,4 @@
-# SynchronizeDSV:(aaa@PIECES@	) 26-10-12 10:36:34 [LUA]
+# SynchronizeDSV:(aaa@PIECES@	) 26-12-02 18:29:43 [LUA]
 # PIECES:(MODEL	TYPE	NAME	LINEID	POINT	ORIGIN	ANGLE	CLASS)
 TRACKASSEMBLY_PIECES	"models/props_phx/construct/metal_plate1x2.mdl"	"TEST"	"TEST-NAME"	1	"NULL"	"0,-47.455105,1.482965"	"0,-90,0"	"NULL"
 TRACKASSEMBLY_PIECES	"models/props_phx/construct/metal_plate1x2.mdl"	"TEST"	"TEST-NAME"	2	"NULL"	"0, 47.455105,1.482965"	"0, 90,0"	"NULL"

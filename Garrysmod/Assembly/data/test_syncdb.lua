@@ -27,9 +27,9 @@ local function CongigureLIB(bEnv)
   dofile(tRepo[id].."/lua/trackassembly/trackasmlib.lua")
   local asmlib = trackasmlib 
   if not asmlib then error("No library") end
-  tProxy = common.tableIndexProxy(asmlib, function(i, k, v)
+  tProxy = com.tableIndexProxy(asmlib, function(i, k, v)
     if(k ~= "DIRPATH_BAS") then return v end
-    return bas.."/ZeroBraineProjects/Assembly/trackassembly/"
+    return bas.."/ZeroBraineProjects/Garrysmod/Assembly/trackassembly/"
   end)
   local gnIndependentUsed = bit.bor(FCVAR_ARCHIVE, FCVAR_NOTIFY, FCVAR_PRINTABLEONLY)
   local NewAsmConvar = asmlib.NewAsmConvar
@@ -90,3 +90,5 @@ trackasmlib.LogInstance("<<< "..myScript)
 
 asmlib.RegisterDSV(nil, "aaa")
 asmlib.RegisterDSV("some_stuff.lua", "aaa")
+
+print("asdasdsd")

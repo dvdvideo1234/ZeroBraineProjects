@@ -23,6 +23,7 @@ rawset(_G, "SERVER", (not CLIENT))
 require("gmodlib")
 
 function configureLuapad()
+  drpath.ersRec("out.lua", common.normFolder(chk))
   local bO = true
   local sP = SERVER and "sv_" or (CLIENT and "cl_" or "na_")
   local fC = assert(io.open(rps[ibs].."/lua/autorun/luapad.lua", "rb"))
@@ -50,14 +51,14 @@ function configureLuapad()
   end
 
   dofile(chk.."out.lua")
-  dofile(rps[ibs].."/lua/autorun/luapad_editor.lua")
-  drpath.ersRec("out.lua", common.normFolder(chk))
+  dofile(rps[ibs].."/lua/vgui/luapad_editor.lua")
   fC:close()
 end
 
 configureLuapad()
 
 luapad.debugmode = true
+luapad.debugsyntax = true
 
 local tx = vgui.Create("DLuapadEditor")
 tx:SetText(file.Read(chk.."/luapad/test.txt"))
@@ -66,4 +67,6 @@ tx:PerformLayout()
 print("Size:", table.concat(tx:GetTable().Size, "|"))
 tx:Paint(tx:GetSize())
 
-local a = 0xff
+luapad.Toggle()
+luapad.SetStatus("Test", "STAT_OK")
+
