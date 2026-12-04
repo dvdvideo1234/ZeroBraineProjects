@@ -11,8 +11,9 @@ local drpath = require("directories")
      
 local com = require("common")
 local cmp = require("colormap")
-local sbs, ibs = drpath.getBase()
-local chk = com.stringGetChunkPath():gsub("\\", "/"):match(".-/ZeroBraineProjects/(.*)")
+local sbs, ibs = drpath.getBase(); drpath.supCMD()
+local org = com.stringGetChunkPath()
+local chk = org:gsub("\\", "/"):match(".-/ZeroBraineProjects/(.*)")
 local rps = {
   "C:/Users/ddobromirov/Documents/Lua-Projs/VerControl/Luapad-ME",
   "C:/Users/ddobromirov/Documents/Lua-Projs/VerControl/Luapad-ME"
@@ -22,6 +23,7 @@ rawset(_G, "CLIENT", true)
 rawset(_G, "SERVER", (not CLIENT))
 require("gmodlib")
 
+drpath.cpyRec("syntax_globals.lua", "syntax_globals.lua", rps[ibs].."/lua/luapad", org.."luapad")
 drpath.ersRec("sv_syntax_globals.txt", com.normFolder(chk).."luapad/settings")
 drpath.ersRec("cl_syntax_globals.txt", com.normFolder(chk).."luapad/settings")
 
@@ -57,9 +59,11 @@ function configureLuapad()
   fC:close()
 end
 
+GAMEMODE = true
 rawset(_G, "CLIENT", true)
 rawset(_G, "SERVER", (not CLIENT))
 configureLuapad()
+hook.Call("InitPostEntity", luapad.GLOB_CONFIG.ADDONN[2]..".SyntaxLoad")
 
 if(luapad._sG) then
   print("CLIENT --- Source:", luapad.GLOB_CONFIG.DATADR[2], luapad._sG["AddCSLuaFile"])
@@ -67,13 +71,11 @@ else
   print("CLIENT --- Source:", luapad.GLOB_CONFIG.DATADR[2], "The syntax _sG is missing for "..tostring(luapad).."!")
 end
 
+
 rawset(_G, "CLIENT", false)
 rawset(_G, "SERVER", (not CLIENT))
 configureLuapad()
-
-if(SERVER and file.Exists(luapad.GLOB_CONFIG.DATADR[2]..table.concat(luapad.GLOB_CONFIG.SYNTAX):format("sv"), "DATA")) then 
-  RunString(file.Read(luapad.GLOB_CONFIG.DATADR[2]..table.concat(luapad.GLOB_CONFIG.SYNTAX):format("sv"), "DATA"))
-end
+hook.Call("InitPostEntity", luapad.GLOB_CONFIG.ADDONN[2]..".SyntaxLoad")
 
 if(luapad._sG) then
   print("SERVER --- Source:", luapad.GLOB_CONFIG.DATADR[2], luapad._sG["AddCSLuaFile"])

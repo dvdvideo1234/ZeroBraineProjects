@@ -32,7 +32,6 @@ net = {}
 resource = {}
 constraint = {}
 concommand = {__data = {}}
-hook = {__data = {}}
 
 local function print_x(...)
   local args = {...}
@@ -379,10 +378,6 @@ end
 
 function concommand.Add(vI, vF)
   concommand.__data[vI] = vF
-end
-
-function hook.Add(vI, vF)
-  hook.__data[vI] = vF
 end
 
 function RunString(sSrc, sID, bEr)

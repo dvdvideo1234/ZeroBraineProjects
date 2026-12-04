@@ -67,6 +67,26 @@ tx:PerformLayout()
 print("Size:", table.concat(tx:GetTable().Size, "|"))
 tx:Paint(tx:GetSize())
 
-luapad.Toggle()
-luapad.SetStatus("Test", "STAT_OK")
+pFrame = {}
+GLOB_CONFIG = {}
+GLOB_CONFIG.STORKY = "DDDD"
+
+pFrame[GLOB_CONFIG.STORKY] = {}
+function pFrame:SetStreamInfo(...)
+  local tT = self
+  tT[GLOB_CONFIG.STORKY] = {...}
+end
+function pFrame:GetStreamInfo()
+  local tT = self
+  return tT[GLOB_CONFIG.STORKY]
+end
+function pFrame:OnClose()
+  if(IsValid(self)) then
+    local sC, sP = unpack(self:GetStreamInfo())
+    print(sC, sP)
+    local sM = "luapad.settings.user.no_item"
+    luapad.SetStatus(language.GetPhrase(sM), "STAT_ER", sC, sP)
+  end
+  luapad.UserSetting = nil
+end
 

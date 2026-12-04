@@ -11,8 +11,13 @@ local drpath = require("directories")
 require("gmodlib")
 local common = require("common")
 
-local str = "--[[ aaaa ]] bbbb"
+local str = "aaaaaa_xbbbbbbb"
 
-local a, b = str:find(".*".."%]=*%]", 5)
+local a, b = str:find("[a-z0-9]+$")
 
-print(a, b)
+if(a and b) then
+  print("Match:", a, b, str:sub(a,b))
+else
+  print("Not matched!")
+end
+

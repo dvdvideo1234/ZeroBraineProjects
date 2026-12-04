@@ -16,3 +16,12 @@ function hook.Remove(sN, sID)
   if(not tH) then return end
   tH[sID] = nil
 end
+
+function hook.Call(sN, sID, ...)
+  if(not sN) then return end
+  if(not sID) then return end
+  local tH = internal[sN]
+  if(not tH) then return end
+  return pcall(tH[sID], ...)
+end
+
