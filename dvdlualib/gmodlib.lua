@@ -342,6 +342,10 @@ function game.SinglePlayer(vS)
   return game.__single
 end
 
+function game.IsDedicated()
+  return false
+end
+
 function game.GetWorld()
   if(game.__world) then return __world end
   game.__world = ents.Create("game_worldspawn")
